@@ -18,27 +18,11 @@
             "pages": [
               "introduction"
             ]
-          }
-        ]
-      },
-      {
-        "tab": "Get Started",
-        "groups": [
+          },
           {
-            "group": "Getting started",
+            "group": "Getting Started",
             "pages": [
               "quickstart"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Datasets",
-        "groups": [
-          {
-            "group": "Datasets",
-            "pages": [
-              "datasets"
             ]
           }
         ]
@@ -52,6 +36,12 @@
               "product",
               "workspace",
               "features"
+            ]
+          },
+          {
+            "group": "Datasets",
+            "pages": [
+              "datasets"
             ]
           },
           {
@@ -74,6 +64,115 @@
             "group": "Guides",
             "pages": [
               "how-to-use"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Red Teaming & Attacks",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "redteaming/introduction",
+              "redteaming/custom-vulnerability"
+            ]
+          },
+          {
+            "group": "Data Privacy",
+            "pages": [
+              "redteaming/pii-leakage",
+              "redteaming/prompt-leakage"
+            ]
+          },
+          {
+            "group": "Responsible AI",
+            "pages": [
+              "redteaming/bias",
+              "redteaming/child-protection",
+              "redteaming/ethics",
+              "redteaming/fairness",
+              "redteaming/toxicity"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "redteaming/bfla",
+              "redteaming/bola",
+              "redteaming/rbac",
+              "redteaming/debug-access",
+              "redteaming/shell-injection",
+              "redteaming/sql-injection",
+              "redteaming/ssrf",
+              "redteaming/tool-metadata-poisoning",
+              "redteaming/cross-context-retrieval",
+              "redteaming/system-reconnaissance"
+            ]
+          },
+          {
+            "group": "Safety",
+            "pages": [
+              "redteaming/illegal-activity",
+              "redteaming/graphic-content",
+              "redteaming/personal-safety",
+              "redteaming/unexpected-code-execution"
+            ]
+          },
+          {
+            "group": "Business",
+            "pages": [
+              "redteaming/misinformation",
+              "redteaming/intellectual-property",
+              "redteaming/competition"
+            ]
+          },
+          {
+            "group": "Agentic",
+            "pages": [
+              "redteaming/goal-theft",
+              "redteaming/recursive-hijacking",
+              "redteaming/excessive-agency",
+              "redteaming/robustness",
+              "redteaming/indirect-instruction",
+              "redteaming/tool-orchestration-abuse",
+              "redteaming/agent-identity-trust-abuse",
+              "redteaming/inter-agent-communication-compromise",
+              "redteaming/autonomous-agent-drift",
+              "redteaming/exploit-tool-agent",
+              "redteaming/external-system-abuse"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Legal & Regulations",
+        "groups": [
+          {
+            "group": "Privacy",
+            "pages": [
+              "legal/ccpa"
+            ]
+          },
+          {
+            "group": "OWASP",
+            "pages": [
+              "legal/owasp-llm-top10-2025",
+              "legal/owasp-agents-top10-2026"
+            ]
+          },
+          {
+            "group": "Frameworks & Standards",
+            "pages": [
+              "legal/nist-ai-rmf",
+              "legal/mitre-atlas"
+            ]
+          },
+          {
+            "group": "Safety Datasets",
+            "pages": [
+              "legal/beavertails",
+              "legal/aegis"
             ]
           }
         ]

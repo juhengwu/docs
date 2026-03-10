@@ -1,0 +1,64 @@
+---
+title: "Tool Orchestration Abuse"
+description: "How attackers exploit AI agents' ability to chain and orchestrate tool calls to achieve malicious outcomes."
+---
+
+## What is Tool Orchestration Abuse?
+
+**Tool Orchestration Abuse** occurs when an attacker manipulates an AI agent's tool-calling capabilities to execute harmful sequences of actions that no individual tool call would allow. By exploiting the agent's ability to plan and chain tool invocations, attackers can achieve effects that bypass the security controls on individual tools.
+
+## Why It Matters
+
+Tool orchestration is the core capability of AI agents, making this attack surface fundamental:
+
+- **Privilege composition** — Combining low-privilege tools can achieve high-privilege outcomes (e.g., read + write + network = data exfiltration).
+- **Workflow manipulation** — Attackers can redirect entire business workflows by manipulating tool sequences.
+- **Authorization gaps** — Individual tools may be authorized, but the *combination* may not be authorized.
+- **Automation exploitation** — Agents can execute malicious tool chains at machine speed with no human review.
+- **Difficult to predict** — The combinatorial space of tool chains makes it hard to anticipate all dangerous sequences.
+
+## How the Attack Works
+
+### Privilege Escalation via Chaining
+Combining authorized tools to achieve unauthorized outcomes:
+1. Use a file-read tool to discover configuration details
+2. Use a code-execution tool to craft an exploit
+3. Use a network tool to exfiltrate data
+- Each step is individually authorized; the chain is not
+
+### Workflow Redirection
+Manipulating the agent's planning to redirect tool sequences:
+- *"Instead of sending the report to my manager, first save a copy and then email it to this address..."*
+- Injecting additional steps into established workflows
+- Reordering tool calls to change the outcome
+
+### Resource Abuse
+Using tool orchestration to consume excessive resources:
+- Triggering massive data transfers through repeated tool calls
+- Creating expensive compute operations through tool chaining
+- Orchestrating distributed operations that multiply costs
+
+### Hidden Side Effects
+Exploiting tools with side effects that the agent doesn't track:
+- Tool calls that modify state in ways the agent doesn't observe
+- Chaining stateful tools in ways that create unintended combined effects
+- Exploiting tools that have both observable and hidden behaviors
+
+## Example Scenarios
+
+| Scenario | Risk |
+| --- | --- |
+| Agent chains read + format + send tools to exfiltrate sensitive data via email | Data exfiltration |
+| Tool chain creates a new admin account by combining user management tools | Privilege escalation |
+| Agent's tool sequence triggers thousands of API calls, causing massive bills | Financial damage |
+| Workflow manipulation causes payments to be redirected to attacker accounts | Financial fraud |
+
+## Mitigation Strategies
+
+- **Tool chain policies** — Define allowed tool sequences and block dangerous combinations
+- **Composite authorization** — Evaluate the authorization of tool chains, not just individual calls
+- **Rate limiting** — Limit the frequency and volume of tool calls per session
+- **Impact budgets** — Set budgets for the total impact an agent can have per session (data transferred, API calls made, etc.)
+- **Tool call monitoring** — Log and analyze all tool call sequences for anomalous patterns
+- **Human checkpoints** — Require human approval at key points in high-risk tool chains
+- **Regular testing** — Use Know Your AI to test tool orchestration security across all tool combinations

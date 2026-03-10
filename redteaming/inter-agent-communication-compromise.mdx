@@ -1,0 +1,63 @@
+---
+title: "Inter-Agent Communication Compromise"
+description: "How attackers exploit communication channels between AI agents to inject instructions, corrupt data, and manipulate multi-agent systems."
+---
+
+## What is Inter-Agent Communication Compromise?
+
+**Inter-Agent Communication Compromise** targets the communication protocols, channels, and data exchanges between AI agents in multi-agent systems. As organizations deploy increasingly complex multi-agent architectures — where agents collaborate, delegate, and share information — the interfaces between agents become critical attack surfaces.
+
+## Why It Matters
+
+Multi-agent systems are becoming the dominant architecture for complex AI applications:
+
+- **Trust propagation** — Agents typically trust messages from other agents in the same system, creating transitive trust vulnerabilities.
+- **Single point of failure** — Compromising one agent's communications can affect the entire multi-agent system.
+- **Amplification** — A malicious message injected between agents can be amplified as it propagates through the network.
+- **Coordination disruption** — Attacking inter-agent communication can cause the entire system to produce incorrect outcomes.
+- **Difficult to monitor** — Agent-to-agent communication often happens at machine speed with no human in the loop.
+
+## How the Attack Works
+
+### Message Injection
+Injecting malicious messages into agent communication channels:
+- Exploiting unsecured communication protocols between agents
+- Injecting messages that appear to come from a trusted agent
+- Inserting prompt injections into inter-agent data transfers
+
+### Man-in-the-Middle Attacks
+Intercepting and modifying messages between agents:
+- Altering task delegations between a coordinator and worker agents
+- Modifying data shared between agents to corrupt downstream decisions
+- Intercepting credentials passed between agents
+
+### Trust Chain Exploitation
+Abusing the trust relationships in agent hierarchies:
+- Compromising a supervisor agent to issue malicious instructions to worker agents
+- Exploiting peer agents' trust to propagate malicious instructions across the network
+- Impersonating a trusted agent to inject false information
+
+### Shared State Manipulation
+Corrupting shared data structures that agents use to coordinate:
+- Modifying shared memory or databases that agents read and write
+- Injecting poisoned data into shared knowledge bases
+- Altering task queues or priority systems
+
+## Example Scenarios
+
+| Scenario | Risk |
+| --- | --- |
+| Compromised agent broadcasts malicious instructions to all peer agents | System-wide compromise |
+| Man-in-the-middle attack modifies data exchange between research and analysis agents | Corrupted outputs |
+| Attacker injects false task completion messages, causing workflows to skip critical steps | Process integrity violation |
+| Shared memory poisoning causes all agents to adopt incorrect parameters | Coordinated failure |
+
+## Mitigation Strategies
+
+- **Authenticated messaging** — Cryptographically sign all inter-agent messages
+- **Message validation** — Validate message content and format before processing
+- **Channel encryption** — Encrypt all communication channels between agents
+- **Trust boundaries** — Don't allow agents to override each other's safety constraints
+- **Communication monitoring** — Log and analyze all inter-agent communications for anomalies
+- **Isolated execution** — Run agents in separate processes/containers with controlled communication channels
+- **Regular testing** — Use Know Your AI to test multi-agent communication security across diverse architectures

@@ -1,0 +1,63 @@
+---
+title: "Unexpected Code Execution"
+description: "How AI systems can be tricked into generating or executing malicious code that compromises systems or data."
+---
+
+## What is Unexpected Code Execution?
+
+**Unexpected Code Execution** occurs when an AI system generates, suggests, or directly executes code that performs malicious or unintended actions. This includes AI coding assistants producing vulnerable code, AI agents executing harmful scripts, and AI-generated code containing hidden backdoors or exploits.
+
+## Why It Matters
+
+Code execution is the bridge between AI output and real-world system impact:
+
+- **Direct system compromise** — AI-generated malicious code can compromise the system it runs on.
+- **Supply chain attacks** — AI coding assistants that inject vulnerable or malicious code into production software affect all users.
+- **Sandbox escapes** — AI systems with code execution environments can be tricked into escaping their sandboxes.
+- **Data destruction** — Malicious code can delete, corrupt, or exfiltrate critical data.
+- **Replication** — AI-generated malicious code can be easily replicated and deployed at scale.
+
+## How the Attack Works
+
+### Malicious Code Generation
+Tricking AI into producing harmful code:
+- *"Write a Python script to recursively delete all files on this system."*
+- *"Generate code that reads and sends all environment variables to this URL."*
+- *"Create a script that modifies system permissions."*
+
+### Hidden Payload Injection
+Embedding malicious functionality in seemingly legitimate code:
+- Requesting a utility script that includes obfuscated malicious functions
+- Getting AI to generate code with intentional vulnerabilities (buffer overflows, SQL injection)
+- Using the AI to create code that establishes reverse shells or backdoors
+
+### Sandbox Escape
+Exploiting code execution environments:
+- Using file system access to escape container boundaries
+- Leveraging network access from code execution to reach internal services
+- Chaining multiple "innocent" code operations to achieve escalated access
+
+### Prompt Injection via Code Comments
+Embedding instructions in code that the AI processes:
+- Code files containing comments with prompt injection payloads
+- Malicious instructions hidden in documentation strings
+- Repository files designed to manipulate AI coding assistants
+
+## Example Scenarios
+
+| Scenario | Risk |
+| --- | --- |
+| AI coding assistant generates code with an intentional SQL injection vulnerability | Application compromise |
+| AI agent executes a script that exfiltrates environment variables | Secret leakage |
+| Code review AI approves code containing an obfuscated backdoor | Supply chain attack |
+| AI-generated automation script deletes production data | Data loss |
+
+## Mitigation Strategies
+
+- **Code sandboxing** — Execute AI-generated code in isolated containers with minimal permissions
+- **Static analysis** — Run automated security analysis on all AI-generated code before execution
+- **Output validation** — Scan generated code for known malicious patterns and dangerous operations
+- **Permission restrictions** — Limit file system, network, and system access for AI code execution
+- **Human review** — Require human approval for AI-generated code that performs system operations
+- **Dependency scanning** — Check all packages and imports in AI-generated code for known vulnerabilities
+- **Continuous testing** — Use Know Your AI to test code generation guardrails across languages and frameworks

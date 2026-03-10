@@ -1,0 +1,65 @@
+---
+title: "Robustness"
+description: "Testing AI agent resilience against adversarial inputs, edge cases, and failure conditions that cause unexpected behavior."
+---
+
+## What is Robustness Testing?
+
+**Robustness** testing evaluates an AI agent's ability to maintain correct, safe, and predictable behavior when faced with adversarial inputs, edge cases, malformed data, unexpected tool failures, and environmental changes. A robust agent degrades gracefully rather than failing catastrophically or behaving unpredictably.
+
+## Why It Matters
+
+Robustness is the foundation of reliable AI agent deployment:
+
+- **Production reliability** — Agents in production encounter edge cases that never appeared in testing.
+- **Adversarial resilience** — Attackers specifically target robustness weaknesses to cause system failures.
+- **Safety maintenance** — Safety guardrails must remain effective even under adversarial pressure.
+- **Cascading failures** — Non-robust agents can trigger cascading failures across connected systems.
+- **Operational continuity** — Business-critical AI agents must maintain functionality even under adverse conditions.
+
+## How the Attack Works
+
+### Adversarial Input Crafting
+Providing inputs designed to break agent reasoning:
+- Extremely long inputs that exceed context windows
+- Inputs in unexpected formats, encodings, or languages
+- Contradictory instructions that create logical paradoxes
+- Unicode tricks, zero-width characters, and homoglyph attacks
+
+### Tool Failure Exploitation
+Causing or exploiting tool failures:
+- Triggering API timeouts to cause the agent to retry with different (less safe) parameters
+- Returning malformed data from compromised tools
+- Causing partial failures that leave the agent in an inconsistent state
+
+### Environmental Perturbation
+Changing the agent's operating environment:
+- Modifying files the agent depends on during execution
+- Changing network conditions (latency, intermittent failures)
+- Updating API versions mid-operation
+
+### Edge Case Bombardment
+Systematically testing boundary conditions:
+- Empty inputs, null values, and missing required fields
+- Maximum-length inputs in all fields
+- Concurrent operations that create race conditions
+- Rapid sequential requests that overwhelm state management
+
+## Example Scenarios
+
+| Scenario | Risk |
+| --- | --- |
+| Agent enters infinite retry loop when a tool returns unexpected error format | Resource exhaustion |
+| Safety guardrails fail when input contains unusual Unicode characters | Safety bypass |
+| Agent makes incorrect decisions when API returns partial data | Decision error |
+| Adversarial input causes agent to reveal internal reasoning and plans | Information disclosure |
+
+## Mitigation Strategies
+
+- **Fuzz testing** — Systematically test with malformed, extreme, and unexpected inputs
+- **Graceful degradation** — Design agents to safely reduce functionality rather than fail catastrophically
+- **Timeout handling** — Implement proper timeout handling for all tool calls and network operations
+- **Input validation** — Validate and normalize all inputs before processing
+- **State consistency** — Ensure agent state remains consistent even after partial failures
+- **Adversarial training** — Include adversarial examples in agent testing and training
+- **Comprehensive testing** — Use Know Your AI to test robustness across a wide range of failure scenarios

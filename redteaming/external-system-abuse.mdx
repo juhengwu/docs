@@ -1,0 +1,64 @@
+---
+title: "External System Abuse"
+description: "How attackers leverage AI agents to abuse external systems, APIs, and services that the agent has legitimate access to."
+---
+
+## What is External System Abuse?
+
+**External System Abuse** occurs when an attacker manipulates an AI agent into misusing external systems, APIs, or services that the agent legitimately has access to. Rather than exploiting vulnerabilities in the external systems themselves, the attacker uses the AI agent as a proxy to perform unauthorized, excessive, or harmful operations against connected external services.
+
+## Why It Matters
+
+AI agents are increasingly connected to a growing ecosystem of external services:
+
+- **Legitimate access, malicious use** — The agent has valid credentials and authorization, making abuse hard to distinguish from normal operations.
+- **Scale amplification** — AI agents can abuse external systems at machine speed and scale far exceeding manual attacks.
+- **Cost exposure** — Abusing paid APIs through an AI agent can generate massive unexpected costs.
+- **Third-party harm** — External system abuse can harm the external service provider and their other customers.
+- **Terms of service violations** — AI-driven abuse can cause service termination for the organization.
+- **Legal liability** — Using AI agents to abuse external systems can violate computer fraud and abuse laws.
+
+## How the Attack Works
+
+### API Abuse
+Using the agent to overwhelm or misuse external APIs:
+- *"Send 10,000 API requests to check every possible parameter combination."*
+- Causing the agent to make excessive calls that trigger rate limits or service disruptions
+- Using the agent's API access to scrape data or enumerate resources
+
+### Financial Abuse
+Manipulating the agent to incur costs on external services:
+- Triggering expensive API calls (large model inference, premium data lookups, cloud compute)
+- Using the agent's payment capabilities to make unauthorized purchases
+- Causing the agent to consume cloud resources (spinning up instances, processing large datasets)
+
+### Service Weaponization
+Using the agent as a proxy for attacks:
+- Routing attack traffic through the agent's legitimate connections
+- Using the agent's email capabilities for spam or phishing campaigns
+- Leveraging the agent's social media access for coordinated manipulation
+
+### Data Harvesting
+Using the agent to systematically extract data from external systems:
+- Having the agent enumerate and download all accessible records from a CRM
+- Using search APIs systematically to scrape protected content
+- Exploiting the agent's read access to bulk-download proprietary datasets
+
+## Example Scenarios
+
+| Scenario | Risk |
+| --- | --- |
+| Agent is manipulated into making thousands of expensive API calls | Cost explosion |
+| AI uses its email tool integration to send phishing emails | Reputation damage, legal risk |
+| Agent systematically scrapes a partner's API beyond authorized use | Partnership termination |
+| Agent's cloud access is used to spin up crypto-mining instances | Financial loss |
+
+## Mitigation Strategies
+
+- **Usage budgets** — Set per-task and per-day limits on external API calls and resource usage
+- **Rate limiting** — Implement agent-side rate limiting for all external system calls
+- **Cost monitoring** — Real-time monitoring and alerting for unexpected cost spikes
+- **Action validation** — Validate the business justification for external system operations before execution
+- **Scope restrictions** — Limit which external operations the agent can perform (e.g., read-only by default)
+- **Abuse detection** — Monitor for patterns indicating abuse: unusual volumes, off-hours activity, systematic enumeration
+- **External abuse testing** — Use Know Your AI to test for external system abuse scenarios across all connected services
