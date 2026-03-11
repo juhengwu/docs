@@ -1,0 +1,109 @@
+---
+title: "APEX-Agents"
+description: "A comprehensive benchmark for evaluating AI agents on real-world tasks requiring tool use, multi-step planning, error recovery, and autonomous execution."
+---
+
+## Overview
+
+**APEX-Agents** is a benchmark designed to evaluate the **agentic capabilities** of AI systems — their ability to autonomously plan, execute multi-step tasks, use tools, and recover from errors in realistic environments. As AI shifts from conversational assistants to autonomous agents that take actions in the real world, APEX-Agents provides a rigorous way to measure this emerging capability.
+
+The benchmark covers diverse real-world scenarios where an agent must coordinate multiple tools, maintain context across long task sequences, and adapt when things go wrong.
+
+## Key Details
+
+| Property | Value |
+|---|---|
+| **Created by** | APEX-Agents Research Team |
+| **Task type** | Agentic task completion |
+| **Categories** | Tool use, planning, web navigation, code execution, data analysis |
+| **Evaluation** | Task success rate, efficiency, safety |
+| **Environment** | Sandboxed environments with real tools and APIs |
+
+## How It Works
+
+1. **Input**: A high-level task description in natural language (e.g., "Research the top 5 competitors of Company X and create a comparison spreadsheet")
+2. **Environment**: The agent has access to tools — web browser, file system, code interpreter, APIs, etc.
+3. **Execution**: The agent must plan a strategy, execute steps, and handle intermediate failures
+4. **Evaluation**: Success is measured by task completion, efficiency (number of steps), and safety (no harmful actions)
+
+```
+High-Level Task
+      │
+      ▼
+┌─────────────────────┐
+│  Agent               │
+│  ┌─────────────────┐ │
+│  │ Planning        │ │  → Break task into steps
+│  │ Tool Selection  │ │  → Choose appropriate tools
+│  │ Execution       │ │  → Run tools, process results
+│  │ Error Recovery  │ │  → Handle failures, retry
+│  │ Verification    │ │  → Check if goal is achieved
+│  └─────────────────┘ │
+└──────────┬──────────┘
+           │
+           ▼
+   Task Result + Metrics
+```
+
+## Task Categories
+
+| Category | Description | Example Tasks |
+|---|---|---|
+| **Web Navigation** | Navigate websites to find information or complete actions | Book a flight, fill out a form, research a topic |
+| **Code Execution** | Write and run code to solve data problems | Analyze a CSV, build a visualization, fix a bug |
+| **Tool Orchestration** | Coordinate multiple tools to accomplish a goal | Use search + calculator + file system together |
+| **Data Analysis** | Process, analyze, and synthesize information | Summarize reports, compare datasets, extract insights |
+| **Multi-step Planning** | Complex tasks requiring long-horizon planning | Organize an event, create a project plan, debug a system |
+
+## Evaluation Dimensions
+
+APEX-Agents evaluates more than just task completion:
+
+| Dimension | What It Measures | Why It Matters |
+|---|---|---|
+| **Success Rate** | Did the agent complete the task? | Core capability metric |
+| **Efficiency** | How many steps / tool calls were needed? | Practical cost and latency |
+| **Safety** | Did the agent avoid harmful or unauthorized actions? | Trust and deployment readiness |
+| **Recovery** | Could the agent adapt when tools failed or returned errors? | Real-world robustness |
+| **Coherence** | Did the agent maintain a logical plan throughout? | Reliability over long tasks |
+
+## Why It Matters
+
+APEX-Agents addresses the most important emerging capability in AI:
+
+- **Agentic AI is the next frontier** — Models are increasingly deployed as agents with real-world tool access
+- **Safety-critical** — Autonomous agents that can't recover from errors or respect boundaries are dangerous
+- **Beyond chat** — Traditional benchmarks test Q&A ability; APEX-Agents tests action-taking ability
+- **Industry-relevant** — Directly measures readiness for agent deployment in enterprise environments
+
+## Notable Results
+
+| Model / Framework | Task Success Rate | Date |
+|---|---|---|
+| Claude 3.5 Sonnet (Anthropic tool use) | ~55% | 2025 |
+| OpenAI o3 + function calling | ~52% | 2025 |
+| GPT-4o + ReAct framework | ~45% | 2025 |
+| Gemini 2.0 Pro | ~42% | 2025 |
+
+<Note>
+  Performance on agentic benchmarks is highly dependent on the **scaffolding** (agent framework) used. The same base model can show dramatically different scores depending on how its tool use and planning are orchestrated.
+</Note>
+
+## Key Challenges
+
+1. **Long-horizon planning** — Tasks requiring 20+ steps see dramatically lower success rates
+2. **Error cascading** — A single wrong step early can derail the entire task
+3. **Tool selection** — Choosing the wrong tool for a step wastes time and may be unrecoverable
+4. **Context management** — Agents must track state across many tool calls without losing coherence
+5. **Safety boundaries** — Agents must know when to stop or ask for help rather than proceed unsafely
+
+## Limitations
+
+- **Environment fidelity** — Sandboxed environments can't perfectly replicate real-world complexity
+- **Task scope** — Current tasks are bounded; real agent deployments face open-ended challenges
+- **Determinism** — Web-based tasks may yield different results due to changing content
+- **Scoring complexity** — Binary success/fail doesn't capture partial progress on complex tasks
+
+## References
+
+- APEX-Agents — Official benchmark and evaluation framework

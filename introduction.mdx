@@ -7,16 +7,19 @@ Know Your AI is a security, evaluation, and monitoring platform built to help te
 It combines attack-driven datasets, automated LLM judging, compliance analysis, SDK-based monitoring, and a firewall —
 all in one place — so teams can ship with confidence.
 
-This site contains the product overview, quickstart guides, and feature documentation to get your team up and running.
+This site contains the product overview, quickstart guides, SDK & CLI documentation, and feature docs to get your team up and running.
 
-<Card
-  title="Get started"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Create your first workspace, connect a product, and run a security evaluation.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Platform quickstart" icon="rocket" href="/quickstart" horizontal>
+    Create your first workspace, connect a product, and run a security evaluation.
+  </Card>
+  <Card title="SDK documentation" icon="code" href="/sdk/overview" horizontal>
+    Install the SDK to monitor, trace, evaluate, and protect your AI apps.
+  </Card>
+  <Card title="CLI documentation" icon="terminal" href="/cli/overview" horizontal>
+    Run evaluations and inspect results from your terminal.
+  </Card>
+</CardGroup>
 
 ## What is Know Your AI?
 
@@ -82,10 +85,19 @@ Know Your AI is an evaluation, monitoring, and compliance platform for AI applic
   <Card title="Get started" icon="flag-checkered" href="/quickstart">
     Launch your first evaluation.
   </Card>
+  <Card title="SDK" icon="code" href="/sdk/overview">
+    Monitor and protect AI with the SDK.
+  </Card>
+  <Card title="CLI" icon="terminal" href="/cli/overview">
+    Run evaluations from the terminal.
+  </Card>
   <Card title="Datasets" icon="database" href="/datasets">
     Browse curated attack datasets and methods.
   </Card>
   <Card title="Monitoring" icon="radar" href="/monitoring">
     Track model health with SDK monitoring.
+  </Card>
+  <Card title="Firewall" icon="shield" href="/sdk/firewall">
+    Block dangerous inputs in real time.
   </Card>
 </CardGroup>

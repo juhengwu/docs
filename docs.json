@@ -11,18 +11,30 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Introduction",
+        "tab": "Get Started",
         "groups": [
           {
-            "group": "Intro",
+            "group": "Overview",
             "pages": [
-              "introduction"
+              "introduction",
+              "quickstart"
             ]
           },
           {
-            "group": "Getting Started",
+            "group": "SDK",
             "pages": [
-              "quickstart"
+              "sdk/overview",
+              "sdk/monitoring",
+              "sdk/tracing",
+              "sdk/firewall",
+              "sdk/evaluate"
+            ]
+          },
+          {
+            "group": "CLI",
+            "pages": [
+              "cli/overview",
+              "cli/commands"
             ]
           }
         ]
@@ -64,6 +76,105 @@
             "group": "Guides",
             "pages": [
               "how-to-use"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Monitoring & Firewall",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "monitoring-firewall/overview"
+            ]
+          },
+          {
+            "group": "Real-time Monitoring",
+            "pages": [
+              "monitoring-firewall/realtime-monitoring"
+            ]
+          },
+          {
+            "group": "Content Firewall",
+            "pages": [
+              "monitoring-firewall/content-firewall"
+            ]
+          },
+          {
+            "group": "Agent Safety",
+            "pages": [
+              "monitoring-firewall/agent-safety"
+            ]
+          },
+          {
+            "group": "Recipes",
+            "pages": [
+              "monitoring-firewall/recipes"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Evaluation & Benchmarking",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "eval-benchmark/overview"
+            ]
+          },
+          {
+            "group": "Run Evaluations",
+            "pages": [
+              "eval-benchmark/dashboard-eval",
+              "eval-benchmark/sdk-eval",
+              "eval-benchmark/cli-eval"
+            ]
+          },
+          {
+            "group": "Attack Datasets",
+            "pages": [
+              "eval-benchmark/attack-datasets"
+            ]
+          },
+          {
+            "group": "AI Benchmarks",
+            "pages": [
+              "eval-benchmark/benchmarks",
+              {
+                "group": "Software Engineering",
+                "pages": [
+                  "eval-benchmark/swe-bench",
+                  "eval-benchmark/terminal-bench"
+                ]
+              },
+              {
+                "group": "Reasoning & Intelligence",
+                "pages": [
+                  "eval-benchmark/simplebench",
+                  "eval-benchmark/arc-agi-2",
+                  "eval-benchmark/humanitys-last-exam"
+                ]
+              },
+              {
+                "group": "Agent",
+                "pages": [
+                  "eval-benchmark/apex-agents"
+                ]
+              },
+              {
+                "group": "Science & Knowledge",
+                "pages": [
+                  "eval-benchmark/geobench"
+                ]
+              },
+              {
+                "group": "Long Context & Research",
+                "pages": [
+                  "eval-benchmark/deep-research-bench"
+                ]
+              }
             ]
           }
         ]
